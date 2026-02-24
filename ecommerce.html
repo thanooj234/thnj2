@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+</head>
+<body>
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+    document.body.style.display = 'flex';
+    document.body.style.backgroundColor = "grey";
+    document.body.style.flexWrap = 'wrap';
+    document.body.style.justifyContent = 'space-evenly';
+    document.body.style.margin = '10px';
+
+    axios.get('https://dummyjson.com/products')
+    .then(function (res) {
+        sproducts(res.data.products);
+    });
+
+    function sproducts(products) {
+        products.forEach(function(p) {
+            var div1 = document.createElement('div');
+            div1.style.border = '1px solid black';
+            div1.style.padding = '10px';
+            div1.style.textAlign = 'center';
+            div1.style.width = '220px';
+            div1.style.borderRadius = '5px';
+            div1.style.backgroundColor = "white";
+            div1.style.margin = '10px';
+
+            var img1 = document.createElement('img');
+            img1.src = p.thumbnail;
+            img1.style.width = '200px';
+            img1.style.height = 'auto';
+
+            var title = document.createElement('p');
+            title.innerText = p.title;
+            
+            var price = document.createElement('p');
+            price.innerText = "Price: " + p.price;
+
+            div1.appendChild(img1);
+            div1.appendChild(title);
+            div1.appendChild(price);
+            document.body.appendChild(div1);
+
+            div1.onclick = function() {
+                popup(p.description,p.thumbnail);
+            };
+
+            function popup(description, thumbnail) {
+                var div3 = document.createElement('div');
+                div3.style.border = '2px solid black';
+                div3.style.borderRadius = '8px';
+             
+div3.style.position = 'fixed';
+div3.style.position = 'absolute';
+             
+                div3.style.backgroundColor = 'white';
+                div3.style.padding = '20px';
+                div3.style.width="800px";
+               
+                var text = document.createElement('p');
+                text.innerText = description;
+
+                var img2=document.createElement('img');
+                img2.src=thumbnail;
+
+                var closeBtn = document.createElement('button');
+                 closeBtn.innerText = "X"
+                    
+                 
+
+
+                
+                
+                closeBtn.onclick = function() {
+                    div3.remove();
+                };
+
+                div3.appendChild(text);
+                div3.appendChild(img2);
+                div3.appendChild(closeBtn);
+                document.body.appendChild(div3);
+            }
+        });
+    }
+</script>
+</html>
